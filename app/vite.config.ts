@@ -24,13 +24,5 @@ export default defineConfig({
 	define: {
 		global: "window",
 	},
-	envPrefix: "PUBLIC_",
-	server: {
-		proxy: {
-			"/friendbot": {
-				target: "http://localhost:8000/friendbot",
-				changeOrigin: true,
-			},
-		},
-	},
+	envPrefix: ["PUBLIC_", "VITE_"],
 })

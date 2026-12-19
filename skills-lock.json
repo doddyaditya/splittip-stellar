@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "agentic-payments": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "813c82ac25432c2a08d0d5766cf623ba77e81f27bb490efef8bccb2a5c87db20",
+      "skillPath": "skills/agentic-payments/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    },
+    "assets": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "7dc8b2d3b57829adfed9b01f088eceee52f57b310eb8ea746eb9d6aebdc91c8e",
+      "skillPath": "skills/assets/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    },
+    "cross-chain": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "5246e788f926147983b9394727519cdd3a5c6f06c1115a66eac9e8474da9af2a",
+      "skillPath": "skills/cross-chain/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    },
+    "dapp": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "6cd65e2d9568305fcb6eebd7f13f055a4326360541d043c66ae428bfd645bb7b",
+      "skillPath": "skills/dapp/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    },
+    "data": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "5a899dc44903d3fed0cadec56f847e34b22352169d147ba6afe00dce4f3f517d",
+      "skillPath": "skills/data/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    },
+    "smart-contracts": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "b4e9fc68a9f36c9df02c17fcd7ba0c1770416beb718d8d6a5ff704aad612d5a7",
+      "skillPath": "skills/smart-contracts/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    },
+    "standards": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "e7629e4d50d9bd2ece79e94af181d1ffe76f3d9767214f015b8e4685382080e7",
+      "skillPath": "skills/standards/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    },
+    "zk-proofs": {
+      "commit": "92434af940354a671979c17f89471ee24432dfab",
+      "computedHash": "9772fa4beef7431b363b2cefa8451b89a9c7c358ce1fcddcb55c2e65dac620bf",
+      "skillPath": "skills/zk-proofs/SKILL.md",
+      "source": "stellar/stellar-dev-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

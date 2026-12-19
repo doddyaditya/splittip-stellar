@@ -1,36 +1,173 @@
-.Home {
-	max-width: 900px;
+.page {
+	min-height: 100vh;
+	background:
+		radial-gradient(ellipse at 50% 0%, rgba(12, 81, 80, 0.17), transparent 50%),
+		#080b0f;
+	color: #f0f3f2;
+}
+
+.topbar {
+	min-height: 76px;
+	padding: 0 clamp(1.25rem, 5vw, 5rem);
+	border-bottom: 1px solid rgba(167, 193, 190, 0.12);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.brand,
+.topbarRight,
+.topbarRight a,
+.network {
+	display: flex;
+	align-items: center;
+}
+
+.brand {
+	gap: 0.7rem;
+	color: #f0f3f2;
+	font-size: 1.05rem;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	text-decoration: none;
+}
+
+.brandMark {
+	width: 32px;
+	height: 32px;
+	display: grid;
+	place-items: center;
+	border-radius: 10px;
+	background: #8af0dc;
+	color: #071411;
+	font-size: 0.9rem;
+}
+
+.brandAccent {
+	color: #77dec9;
+}
+
+.topbarRight {
+	gap: 1.5rem;
+	font:
+		600 0.68rem/1 "Inconsolata",
+		monospace;
+	letter-spacing: 0.08em;
+}
+
+.topbarRight a {
+	color: #98a7a5;
+	text-decoration: none;
+}
+
+.topbarRight a:hover {
+	color: #8af0dc;
+}
+
+.network {
+	gap: 0.55rem;
+	color: #95a5a2;
+}
+
+.network i,
+.eyebrow span {
+	width: 7px;
+	height: 7px;
+	display: inline-block;
+	border-radius: 50%;
+	background: #55e5c4;
+	box-shadow: 0 0 12px rgba(85, 229, 196, 0.65);
+}
+
+.main {
+	width: min(1050px, calc(100% - 2.5rem));
 	margin: 0 auto;
 }
 
-.Home > div:first-child {
+.intro {
+	max-width: 760px;
+	margin: 3.25rem auto 2.4rem;
 	text-align: center;
-	margin: 4rem auto;
-	max-width: 560px;
 }
 
-.Home h1 {
-	font-weight: normal;
-}
-
-.Home :global(.card) {
-	margin-bottom: 2rem;
-}
-
-.contractNav {
+.eyebrow {
 	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	color: #7edecb;
+	font:
+		600 0.7rem/1.2 "Inconsolata",
+		monospace;
+	letter-spacing: 0.14em;
+}
+
+.intro h1 {
+	margin: 1.1rem 0 0.7rem;
+	color: #f3f5f4;
+	font-size: clamp(2.4rem, 6vw, 4rem);
+	font-weight: 500;
+	line-height: 1.05;
+	letter-spacing: -0.065em;
+}
+
+.intro h1 em {
+	color: #79ddc9;
+	font-family: Georgia, serif;
+	font-weight: 400;
+	letter-spacing: -0.055em;
+}
+
+.intro p {
+	max-width: 550px;
+	margin: 0 auto;
+	color: #95a19f;
+	font-size: 0.97rem;
+	line-height: 1.7;
+}
+
+.footer {
+	display: flex;
+	justify-content: space-between;
 	gap: 1rem;
-	margin: 1rem 0;
-	flex-wrap: wrap;
+	padding: 1.5rem 0 2rem;
+	color: #667471;
+	font:
+		600 0.64rem/1.4 "Inconsolata",
+		monospace;
+	letter-spacing: 0.1em;
 }
 
-.cards {
+.footer nav {
 	display: flex;
-	gap: 2rem;
-	margin-bottom: 2rem;
+	gap: 1.2rem;
 }
 
-.cards :global(.card) {
-	flex: 1;
-	margin-bottom: 0;
+.footer a {
+	color: #80908d;
+	text-decoration: none;
+	letter-spacing: normal;
+}
+
+.footer a:hover {
+	color: #8af0dc;
+}
+
+@media (max-width: 580px) {
+	.topbar {
+		min-height: 64px;
+	}
+
+	.topbarRight {
+		gap: 0.8rem;
+		font-size: 0.6rem;
+	}
+
+	.intro {
+		margin: 2.5rem auto 1.8rem;
+	}
+
+	.footer {
+		flex-direction: column;
+	}
 }

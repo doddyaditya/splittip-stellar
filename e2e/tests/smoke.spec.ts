@@ -3,23 +3,26 @@ import { test, expect } from "@playwright/test"
 test("home page mounts", async ({ page }) => {
 	const response = await page.goto("/")
 	expect(response?.ok()).toBeTruthy()
+	await expect(page).toHaveTitle(/SplitTip/)
 	await expect(page.locator("body")).toBeVisible()
 })
 
-test("wallet connect button is present", async ({ page }) => {
-	await page.goto("/")
-	await expect(page.getByRole("button", { name: /connect/i })).toBeVisible()
-})
-
-test("contract explorer link is present", async ({ page }) => {
-	await page.goto("/")
-	await expect(page.locator('a[href="/debug"]').first()).toBeVisible()
-})
-
-test("guess-the-number sample contract form is present", async ({ page }) => {
+test("Varial wallet connect and Testnet checkout are present", async ({
+	page,
+}) => {
 	await page.goto("/")
 	await expect(
-		page.getByPlaceholder("Guess a number from 1 to 10!"),
+		page.getByRole("button", { name: /connect wallet/i }),
 	).toBeVisible()
-	await expect(page.getByRole("button", { name: "Submit" })).toBeVisible()
+	await expect(page.getByText("STELLAR TESTNET", { exact: true })).toBeVisible()
+	await expect(
+		page.getByRole("region", { name: "Split payment checkout" }),
+	).toBeVisible()
+})
+
+test("live split preview updates as basis points change", async ({ page }) => {
+	await page.goto("/")
+	await expect(page.getByText("10,000", { exact: false }).first()).toBeVisible()
+	await page.getByLabel("Recipient 1 share in basis points").fill("7999")
+	await expect(page.getByText("1 bps remaining")).toBeVisible()
 })

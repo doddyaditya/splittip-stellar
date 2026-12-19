@@ -3,9 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm start",
-    "prestart": "node scripts/dev-guard.mjs",
-    "start": "npm start --workspace app",
+    "dev": "npm run dev --workspace app",
     "lint": "npm run lint --workspaces --if-present",
     "format": "prettier . --write",
     "format:check": "prettier . --check"
@@ -13,7 +11,6 @@
   "workspaces": [
     "app",
     "app-lib",
-    "app-lib/clients/*",
     "e2e"
   ],
   "devDependencies": {

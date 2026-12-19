@@ -1,24 +1,13 @@
 import {
 	KitEventType,
-	type Networks,
+	Networks,
 	StellarWalletsKit,
 } from "@creit.tech/stellar-wallets-kit"
-import { defaultModules } from "@creit.tech/stellar-wallets-kit/modules/utils"
-import { Keypair, rpc, xdr } from "@stellar/stellar-sdk"
-import { allowHttp, networkPassphrase, rpcUrl, stellarNetwork } from "./env"
-
-// These wallets work on Local and Futurenet while the rest enforce or fail on
-// any networks beside Testnet and Mainnet. Filter below based on dApp config.
-const CUSTOM_NETWORK_WALLETS = new Set(["freighter", "xbull", "hana"])
+import { VarialModule } from "@creit.tech/stellar-wallets-kit/modules/varial"
 
 StellarWalletsKit.init({
-	network: networkPassphrase as Networks,
-	modules:
-		stellarNetwork === "LOCAL" || stellarNetwork === "FUTURENET"
-			? defaultModules({
-					filterBy: (m) => CUSTOM_NETWORK_WALLETS.has(m.productId),
-				})
-			: defaultModules(),
+	network: Networks.TESTNET,
+	modules: [new VarialModule()],
 })
 
 /** Open the built-in wallet-selection modal; resolves once a wallet is connected. */
@@ -30,8 +19,10 @@ export const profileModal = () => StellarWalletsKit.profileModal()
 /** Disconnect the active wallet. The kit clears its own persisted state. */
 export const disconnectWallet = () => StellarWalletsKit.disconnect()
 
-/** Sign a transaction with the active wallet. Passed to generated contract clients. */
+/** Sign a transaction with the active wallet. */
 export const signTransaction = StellarWalletsKit.signTransaction
+
+export const wallet = StellarWalletsKit
 
 /**
  * Use the wallet's reported network if it supports it, otherwise flag the
@@ -138,56 +129,3 @@ export const onWalletChange = (
 		stopPoll?.()
 	}
 }
-
-// Server is configured from the generated clients' options, which don't change at runtime
-const server = new rpc.Server(rpcUrl, { allowHttp })
-
-const formatter = new Intl.NumberFormat()
-
-/** One stroop is 10^-7 XLM. */
-const STROOPS_PER_XLM = 10_000_000n
-
-/**
- * Format a stroop amount as XLM. Splits the integer and fractional parts in
- * bigint so large balances don't lose stroops before formatting.
- */
-const formatStroops = (stroops: bigint): string => {
-	const whole = stroops / STROOPS_PER_XLM
-	const fraction = (stroops % STROOPS_PER_XLM).toString().padStart(7, "0")
-	return formatter.format(Number(`${whole}.${fraction}`))
-}
-
-/**
- * Balances keyed by asset. Only native XLM (`xlm`) is fetched: RPC reads
- * ledger entries by key and can't list an account's trustlines.
- */
-export type MappedBalances = { xlm?: { balance: string } }
-
-/**
- * Fetch the account's native XLM balance over RPC. An unfunded account has no
- * ledger entry, so it resolves to `{}` and consumers see no `xlm` key. RPC
- * failures are logged and also resolve to `{}`.
- */
-export const fetchBalances = async (
-	address: string,
-): Promise<MappedBalances> => {
-	try {
-		const key = xdr.LedgerKey.account(
-			new xdr.LedgerKeyAccount({
-				accountId: Keypair.fromPublicKey(address).xdrPublicKey(),
-			}),
-		)
-		// `getLedgerEntries` rather than `getAccountEntry`, which reports every
-		// failure (including RPC outages) as "Account not found"
-		const { entries } = await server.getLedgerEntries(key)
-		const account = entries[0]?.val.account()
-		if (!account) return {}
-		return { xlm: { balance: formatStroops(account.balance().toBigInt()) } }
-	} catch (err) {
-		console.error(err)
-		return {}
-	}
-}
-
-// The kit itself, for templates that need `on(...)` subscriptions or `setWallet`.
-export const wallet = StellarWalletsKit

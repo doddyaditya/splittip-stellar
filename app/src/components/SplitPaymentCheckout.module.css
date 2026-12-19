@@ -1,0 +1,939 @@
+.card {
+	--surface: #0e1418;
+	--surface-raised: #121b20;
+	--border: rgba(165, 190, 188, 0.14);
+	--muted: #82918f;
+	--cyan: #79e1cd;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 18px;
+	background: linear-gradient(
+		145deg,
+		rgba(17, 26, 30, 0.98),
+		rgba(11, 16, 20, 0.99)
+	);
+	box-shadow:
+		0 30px 100px rgba(0, 0, 0, 0.38),
+		inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.cardTop,
+.previewHeading,
+.recipientsHeading,
+.walletBoxHeading,
+.summaryTitle,
+.shareRow,
+.cardFoot,
+.inspectorTitle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.cardTop {
+	padding: 1.5rem 1.75rem 1.25rem;
+}
+
+.sectionLabel,
+.fieldLabel {
+	color: #899a97;
+	font:
+		600 0.65rem/1.3 "Inconsolata",
+		monospace;
+	letter-spacing: 0.1em;
+}
+
+.sectionLabel span {
+	margin-left: 0.55rem;
+	color: #52615f;
+}
+
+.cardTop h2 {
+	margin: 0.45rem 0 0;
+	font-size: 1.25rem;
+	font-weight: 500;
+	letter-spacing: -0.035em;
+}
+
+.tokenTag {
+	padding: 0.55rem 0.7rem;
+	border: 1px solid rgba(121, 225, 205, 0.2);
+	border-radius: 7px;
+	background: rgba(121, 225, 205, 0.055);
+	color: #9de8d9;
+	font:
+		600 0.62rem/1 "Inconsolata",
+		monospace;
+	letter-spacing: 0.04em;
+}
+
+.tokenTag span {
+	margin-right: 0.3rem;
+	font-size: 0.5rem;
+}
+
+.splitPreview {
+	margin: 0 1.75rem 1.55rem;
+	padding: 1.05rem 1.1rem 0.9rem;
+	border: 1px solid var(--border);
+	border-radius: 11px;
+	background: rgba(6, 11, 14, 0.54);
+}
+
+.previewHeading {
+	align-items: end;
+	margin-bottom: 0.8rem;
+}
+
+.previewHeading > div {
+	display: flex;
+	align-items: baseline;
+	gap: 0.7rem;
+}
+
+.previewHeading strong {
+	color: #e6eeec;
+	font:
+		600 0.86rem/1 "Inconsolata",
+		monospace;
+}
+
+.previewHeading strong small {
+	color: var(--muted);
+	font-size: 0.75rem;
+	font-weight: 400;
+}
+
+.balance {
+	font:
+		600 0.68rem/1 "Inconsolata",
+		monospace;
+}
+
+.balanceGood {
+	color: #75e2c7;
+}
+
+.balanceWarning {
+	color: #f0bf72;
+}
+
+.bar {
+	display: flex;
+	width: 100%;
+	height: 13px;
+	overflow: hidden;
+	border-radius: 99px;
+	background: #1b2428;
+}
+
+.barSegment,
+.barRemainder {
+	height: 100%;
+	transition: width 180ms ease;
+}
+
+.barRemainder {
+	background: repeating-linear-gradient(135deg, #1a2327 0 5px, #202a2e 5px 8px);
+}
+
+.barLegend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.85rem;
+	margin-top: 0.75rem;
+}
+
+.barLegend span {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	color: #8d9b99;
+	font-size: 0.68rem;
+}
+
+.barLegend i {
+	width: 7px;
+	height: 7px;
+	border-radius: 2px;
+}
+
+.formGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.86fr);
+	gap: 1.4rem;
+	padding: 0 1.75rem 1.4rem;
+}
+
+.editor,
+.summary {
+	min-width: 0;
+}
+
+.amountRow {
+	margin-bottom: 1.45rem;
+}
+
+.amountRow > .fieldLabel {
+	display: block;
+	margin-bottom: 0.55rem;
+}
+
+.amountInput {
+	display: flex;
+	align-items: center;
+	height: 52px;
+	padding: 0 0.9rem;
+	border: 1px solid rgba(165, 190, 188, 0.19);
+	border-radius: 9px;
+	background: #0b1115;
+}
+
+.amountInput:focus-within,
+.identityInputs:focus-within,
+.bpsInput:focus-within {
+	border-color: rgba(121, 225, 205, 0.55);
+	box-shadow: 0 0 0 3px rgba(121, 225, 205, 0.07);
+}
+
+.amountInput input {
+	min-width: 0;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: #f1f5f4;
+	font:
+		500 1.25rem/1 "Inconsolata",
+		monospace;
+}
+
+.amountInput input:focus {
+	outline: 0;
+}
+
+.amountInput > span {
+	color: #dce5e2;
+	font:
+		600 0.76rem/1 "Inconsolata",
+		monospace;
+}
+
+.amountInput > span small {
+	margin-left: 0.25rem;
+	color: #697773;
+	font-size: 0.62rem;
+	font-weight: 400;
+}
+
+.inputHint {
+	margin-top: 0.4rem;
+	color: #697773;
+	font-size: 0.67rem;
+}
+
+.recipientsHeading {
+	gap: 0.6rem;
+	margin-bottom: 0.65rem;
+}
+
+.fieldLabel small {
+	color: #667470;
+	font-size: inherit;
+}
+
+.presets {
+	display: flex;
+	gap: 0.4rem;
+}
+
+.presets button,
+.walletActions button,
+.shareRow button {
+	padding: 0.35rem 0.5rem;
+	border: 1px solid rgba(151, 174, 170, 0.15);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.025);
+	color: #bac5c2;
+	font-size: 0.65rem;
+}
+
+.presets button:hover,
+.walletActions button:hover,
+.shareRow button:hover {
+	border-color: rgba(121, 225, 205, 0.3);
+	background: rgba(121, 225, 205, 0.06);
+}
+
+.presets i {
+	margin-left: 0.22rem;
+	color: #f0bf72;
+	font:
+		500 0.56rem/1 "Inconsolata",
+		monospace;
+}
+
+.recipientList {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.recipientRow {
+	display: grid;
+	grid-template-columns: 25px minmax(0, 1fr) 87px 26px;
+	gap: 0.5rem;
+	align-items: start;
+}
+
+.index {
+	padding-top: 0.7rem;
+	font:
+		600 0.68rem/1 "Inconsolata",
+		monospace;
+}
+
+.identityInputs {
+	display: grid;
+	grid-template-columns: minmax(75px, 0.45fr) minmax(0, 1fr);
+	min-height: 36px;
+	overflow: hidden;
+	border: 1px solid rgba(165, 190, 188, 0.14);
+	border-radius: 6px;
+	background: #0b1115;
+}
+
+.identityInputs input {
+	width: 100%;
+	min-width: 0;
+	height: 34px;
+	padding: 0 0.55rem;
+	border: 0;
+	border-radius: 0;
+	outline: 0;
+	background: transparent;
+	color: #e6ecea;
+	font-size: 0.68rem;
+}
+
+.identityInputs input + input {
+	border-left: 1px solid rgba(165, 190, 188, 0.12);
+	font-family: "Inconsolata", monospace;
+	font-size: 0.64rem;
+}
+
+.identityInputs input:focus {
+	outline: 0;
+}
+
+.identityInputs input::placeholder,
+.amountInput input::placeholder {
+	color: #566461;
+}
+
+.bpsInput {
+	display: flex;
+	align-items: center;
+	height: 36px;
+	padding: 0 0.42rem;
+	border: 1px solid rgba(165, 190, 188, 0.14);
+	border-radius: 6px;
+	background: #0b1115;
+}
+
+.bpsInput input {
+	width: 100%;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: #e4ece9;
+	font:
+		600 0.72rem/1 "Inconsolata",
+		monospace;
+	text-align: right;
+	appearance: textfield;
+}
+
+.bpsInput input::-webkit-inner-spin-button,
+.bpsInput input::-webkit-outer-spin-button {
+	margin: 0;
+	appearance: none;
+}
+
+.bpsInput input:focus {
+	outline: 0;
+}
+
+.bpsInput span {
+	margin-left: 0.28rem;
+	color: #73817e;
+	font:
+		500 0.59rem/1 "Inconsolata",
+		monospace;
+}
+
+.removeButton {
+	width: 26px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #667571;
+	font-size: 1.1rem;
+}
+
+.removeButton:hover {
+	background: transparent;
+	color: #f28a8a;
+}
+
+.recipientEstimate {
+	grid-column: 2 / -1;
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0 0.1rem 0.12rem;
+	color: #73817e;
+	font:
+		500 0.6rem/1.25 "Inconsolata",
+		monospace;
+}
+
+.recipientEstimate span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.recipientEstimate strong {
+	color: #b5c5c0;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.addButton {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	width: 100%;
+	padding: 0.55rem;
+	border: 1px dashed rgba(160, 186, 181, 0.23);
+	border-radius: 7px;
+	background: transparent;
+	color: #9caeaa;
+	font-size: 0.72rem;
+}
+
+.addButton span {
+	color: #81e1ce;
+	font-size: 1rem;
+}
+
+.addButton:hover {
+	border-color: rgba(121, 225, 205, 0.45);
+	background: rgba(121, 225, 205, 0.035);
+}
+
+.trustlineNotice {
+	display: flex;
+	gap: 0.65rem;
+	margin-top: 1rem;
+	padding: 0.72rem 0.8rem;
+	border: 1px solid rgba(236, 178, 89, 0.18);
+	border-radius: 8px;
+	background: rgba(236, 178, 89, 0.045);
+}
+
+.noticeIcon {
+	flex: 0 0 auto;
+	width: 17px;
+	height: 17px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: rgba(237, 180, 95, 0.15);
+	color: #f0bd71;
+	font:
+		700 0.65rem/1 "Inconsolata",
+		monospace;
+}
+
+.trustlineNotice p {
+	margin: 0;
+	color: #b09a78;
+	font-size: 0.65rem;
+	line-height: 1.5;
+}
+
+.trustlineNotice strong {
+	color: #e2bc82;
+}
+
+.summary {
+	padding: 1rem;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: rgba(6, 11, 14, 0.53);
+}
+
+.summaryTitle {
+	gap: 0.4rem;
+}
+
+.previewBadge {
+	padding: 0.27rem 0.4rem;
+	border-radius: 4px;
+	background: rgba(240, 191, 114, 0.09);
+	color: #ddb871;
+	font:
+		500 0.57rem/1 "Inconsolata",
+		monospace;
+}
+
+.summaryAmount {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 1.1rem 0 1rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.summaryAmount > span {
+	color: #7e8c89;
+	font:
+		600 0.61rem/1 "Inconsolata",
+		monospace;
+	letter-spacing: 0.08em;
+}
+
+.summaryAmount strong {
+	color: #ecf1ef;
+	font:
+		500 clamp(1.7rem, 3vw, 2.25rem)/1.1 "Inconsolata",
+		monospace;
+	letter-spacing: -0.05em;
+}
+
+.summaryAmount strong small {
+	color: #a7b3b0;
+	font-size: 0.8rem;
+	letter-spacing: 0;
+}
+
+.summaryAmount > small {
+	color: #778581;
+	font-size: 0.67rem;
+}
+
+.walletBox {
+	margin: 0.9rem 0;
+	padding: 0.75rem;
+	border: 1px solid rgba(161, 185, 180, 0.12);
+	border-radius: 7px;
+	background: rgba(17, 25, 29, 0.75);
+}
+
+.walletBoxHeading {
+	gap: 0.4rem;
+}
+
+.walletNetwork,
+.walletAvailability span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font:
+		600 0.56rem/1 "Inconsolata",
+		monospace;
+}
+
+.walletNetwork i,
+.walletAvailability i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.statusOk,
+.available {
+	color: #78dfc7;
+}
+
+.statusWarn,
+.unavailable {
+	color: #edbd71;
+}
+
+.addressLine {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0.8rem 0;
+	color: #dce5e2;
+	font:
+		500 0.8rem/1 "Inconsolata",
+		monospace;
+}
+
+.walletDot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #68e0c3;
+	box-shadow: 0 0 10px rgba(104, 224, 195, 0.4);
+}
+
+.walletActions {
+	display: flex;
+	gap: 0.4rem;
+}
+
+.walletBox p {
+	margin: 0.65rem 0;
+	color: #869491;
+	font-size: 0.68rem;
+	line-height: 1.5;
+}
+
+.connectButton {
+	width: 100%;
+	padding: 0.62rem 0.7rem;
+	border: 1px solid rgba(121, 225, 205, 0.4);
+	border-radius: 6px;
+	background: rgba(121, 225, 205, 0.09);
+	color: #a4eddf;
+	text-align: left;
+	font-size: 0.72rem;
+}
+
+.connectButton span {
+	float: right;
+}
+
+.connectButton:hover {
+	background: rgba(121, 225, 205, 0.15);
+}
+
+.walletAvailability {
+	display: flex;
+	gap: 0.8rem;
+	margin-top: 0.75rem;
+}
+
+.walletAvailability span {
+	font-size: 0.6rem;
+}
+
+.walletAvailability a {
+	color: #a7b5b2;
+	font-size: 0.58rem;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.submitButton {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	padding: 0.82rem 0.85rem;
+	border: 1px solid #8cebd9;
+	border-radius: 7px;
+	background: #88e7d4;
+	color: #081411;
+	font-size: 0.78rem;
+	font-weight: 700;
+}
+
+.submitButton:hover:not(:disabled) {
+	background: #a1f2e3;
+}
+
+.submitButton:disabled {
+	border-color: rgba(133, 154, 150, 0.15);
+	background: #1b2529;
+	color: #687773;
+	opacity: 1;
+}
+
+.simulationNote {
+	margin-top: 0.6rem;
+	color: #75827f;
+	font-size: 0.62rem;
+	text-align: center;
+}
+
+.simulationNote span {
+	margin-right: 0.25rem;
+	color: #73dcca;
+}
+
+.configNotice,
+.inlineError {
+	padding: 0.6rem 0.65rem;
+	border: 1px solid rgba(240, 191, 114, 0.2);
+	border-radius: 6px;
+	background: rgba(240, 191, 114, 0.06);
+	color: #e4bd7b;
+	font-size: 0.67rem;
+	line-height: 1.5;
+}
+
+.configNotice {
+	margin: 0.7rem 0 0;
+}
+
+.inlineError {
+	margin: 0 0 0.65rem;
+}
+
+.successStatus,
+.pendingStatus {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	margin-top: 0.8rem;
+	padding: 0.7rem;
+	border: 1px solid rgba(121, 225, 205, 0.23);
+	border-radius: 6px;
+	background: rgba(121, 225, 205, 0.055);
+	color: #9ee8d9;
+	font-size: 0.68rem;
+	line-height: 1.4;
+}
+
+.pendingStatus {
+	border-color: rgba(240, 191, 114, 0.2);
+	background: rgba(240, 191, 114, 0.05);
+	color: #e4bd7b;
+}
+
+.successStatus code,
+.pendingStatus code {
+	overflow-wrap: anywhere;
+	border: 0;
+	background: transparent;
+	color: #d3e2de;
+	font-size: 0.6rem;
+}
+
+.successStatus a,
+.pendingStatus a {
+	color: #82e1cf;
+	text-decoration: none;
+}
+
+.shareRow {
+	justify-content: flex-start;
+	gap: 0.8rem;
+	padding: 0.85rem 1.75rem;
+	border-top: 1px solid var(--border);
+}
+
+.shareRow > span {
+	color: #768480;
+	font-size: 0.65rem;
+}
+
+.shareRow .copied {
+	margin-left: auto;
+	color: #7de2cd;
+}
+
+.shareRow button {
+	white-space: nowrap;
+}
+
+.inspector {
+	padding: 0.9rem 1.75rem 0.8rem;
+	border-top: 1px solid var(--border);
+	background: rgba(3, 7, 9, 0.26);
+}
+
+.inspectorTitle {
+	justify-content: flex-start;
+	gap: 0.55rem;
+	margin-bottom: 0.65rem;
+	color: #7d8d89;
+	font:
+		600 0.6rem/1 "Inconsolata",
+		monospace;
+	letter-spacing: 0.1em;
+}
+
+.inspectorTitle i {
+	padding: 0.2rem 0.3rem;
+	border-radius: 3px;
+	background: rgba(121, 225, 205, 0.08);
+	color: #84d9c8;
+	font-size: 0.54rem;
+	font-style: normal;
+}
+
+.inspectorRow {
+	display: grid;
+	grid-template-columns: 105px minmax(0, 1fr) 50px;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 28px;
+}
+
+.inspectorRow > span {
+	color: #778581;
+	font:
+		600 0.58rem/1 "Inconsolata",
+		monospace;
+}
+
+.inspectorRow code {
+	overflow: hidden;
+	border: 0;
+	background: transparent;
+	color: #b8c5c1;
+	font-size: 0.65rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.inspectorRow button {
+	padding: 0.2rem 0.3rem;
+	border-color: rgba(160, 186, 181, 0.13);
+	background: transparent;
+	color: #879692;
+	font-size: 0.59rem;
+}
+
+.inspectorRow button:hover:not(:disabled) {
+	color: #8cebd9;
+}
+
+.cardFoot {
+	min-height: 38px;
+	padding: 0.5rem 1.75rem;
+	border-top: 1px solid var(--border);
+	color: #63716e;
+	font:
+		600 0.56rem/1 "Inconsolata",
+		monospace;
+	letter-spacing: 0.08em;
+}
+
+.cardFoot a {
+	color: #7c918b;
+	text-decoration: none;
+}
+
+@media (max-width: 760px) {
+	.formGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.summary {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0 0.8rem;
+	}
+
+	.summaryTitle,
+	.summaryAmount,
+	.walletBox,
+	.submitButton,
+	.simulationNote,
+	.successStatus,
+	.pendingStatus,
+	.inlineError,
+	.configNotice {
+		grid-column: 1 / -1;
+	}
+
+	.summaryAmount {
+		padding-top: 0.8rem;
+	}
+
+	.cardTop,
+	.formGrid {
+		padding-right: 1rem;
+		padding-left: 1rem;
+	}
+
+	.splitPreview {
+		margin-right: 1rem;
+		margin-left: 1rem;
+	}
+
+	.shareRow,
+	.inspector,
+	.cardFoot {
+		padding-right: 1rem;
+		padding-left: 1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.cardTop {
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.tokenTag {
+		max-width: 120px;
+		font-size: 0.55rem;
+		line-height: 1.4;
+		text-align: center;
+	}
+
+	.previewHeading > div {
+		display: block;
+	}
+
+	.previewHeading strong {
+		display: block;
+		margin-top: 0.4rem;
+	}
+
+	.recipientsHeading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.recipientRow {
+		grid-template-columns: 20px minmax(0, 1fr) 76px 24px;
+		gap: 0.35rem;
+	}
+
+	.identityInputs {
+		grid-template-columns: minmax(62px, 0.42fr) minmax(0, 1fr);
+	}
+
+	.identityInputs input {
+		padding: 0 0.35rem;
+		font-size: 0.62rem;
+	}
+
+	.identityInputs input + input {
+		font-size: 0.57rem;
+	}
+
+	.shareRow {
+		flex-wrap: wrap;
+	}
+
+	.shareRow > span {
+		width: 100%;
+	}
+
+	.inspectorRow {
+		grid-template-columns: 82px minmax(0, 1fr) 46px;
+		gap: 0.35rem;
+	}
+
+	.cardFoot {
+		align-items: flex-start;
+		gap: 0.5rem;
+		font-size: 0.5rem;
+	}
+}

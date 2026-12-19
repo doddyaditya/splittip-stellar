@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "npm start",
-    "start": "concurrently --kill-others-on-fail --names stellar,vite -c gray,green --pad-prefix \"stellar scaffold watch\" \"vite\"",
+    "start": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
@@ -15,23 +15,16 @@
   },
   "dependencies": {
     "@stellar-scaffold/app-lib": "*",
-    "@tanstack/react-query": "^5.90.17",
-    "@theahaco/contract-explorer": "^1.3.0",
+    "@stellar/stellar-sdk": "^16.4.1",
     "@theahaco/ts-config": "^1.3.0",
-    "lossless-json": "^4.3.0",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6",
-    "react-router-dom": "^7.18.1"
+    "react-dom": "^19.2.6"
   },
   "devDependencies": {
-    "@types/lodash": "^4.17.24",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.0",
-    "concurrently": "^10.0.3",
-    "dotenv": "^17.4.2",
     "eslint": "^10.0.0",
-    "glob": "^13.0.6",
     "globals": "^17.6.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
@@ -47,8 +40,5 @@
       "prettier --write --ignore-unknown"
     ]
   },
-  "prettier": "@theahaco/ts-config/prettier",
-  "engines": {
-    "stellar-scaffold": ">=0.0.24"
-  }
+  "prettier": "@theahaco/ts-config/prettier"
 }
